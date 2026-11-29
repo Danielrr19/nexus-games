@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Los videojuegos más populares del momento, en el mundo y en El Salvador.">
+  <title>Tendencias — NEXUS GAMES</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="img/logo/icono-nexus.svg">
+  <style>
+    .trend-tabs { display: flex; gap: 8px; margin-bottom: 32px; border-bottom: 1px solid var(--border); padding-bottom: 0; overflow-x: auto; }
+    .trend-tab { padding: 12px 20px; font-size: 14px; font-weight: 600; color: var(--text-muted); cursor: pointer; border: none; background: transparent; font-family: 'Outfit', sans-serif; position: relative; transition: var(--transition); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+    .trend-tab:hover { color: var(--text-primary); }
+    .trend-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .stats-banner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 48px; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; }
+    .stat-card-icon { font-size: 24px; }
+    .stat-card-value { font-family: 'Rajdhani', sans-serif; font-size: 32px; font-weight: 700; }
+    .stat-card-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .trend-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    @media (max-width: 768px) {
+      .stats-banner { grid-template-columns: repeat(2, 1fr); }
+      .trend-columns { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stats-banner { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <img class="logo-icon" src="img/logo/icono-nexus.svg" alt="Logo Nexus Games">
+      <span class="logo-text">Nexus</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Inicio</a>
+      <a href="categorias.html">Categorías</a>
+      <a href="tendencias.html" class="active">Tendencias</a>
+      <a href="categorias.html?cat=favorites">♥ Favoritos</a>
+    </nav>
+    <button id="langToggle" class="btn-secondary" aria-label="Cambiar idioma">EN</button>
+    <div class="header-search">
+      <input type="text" placeholder="Buscar juego..." readonly>
+      <span class="search-icon">🔍</span>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== SEARCH OVERLAY ===== -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay-inner">
+    <div class="search-big">
+      <input type="text" id="searchBig" placeholder="Buscar videojuego, género...">
+      <button class="search-close" id="searchClose">✕ Cerrar</button>
+    </div>
+    <div id="searchResults" class="rank-list"></div>
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- ===== TRENDING HERO ===== -->
+  <div class="trending-hero">
+    <div class="container" style="position:relative;z-index:2">
+      <div class="breadcrumb" style="margin-bottom:20px">
+        <a href="index.html">Inicio</a>
+        <span>›</span>
+        <span>Tendencias</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:16px; margin-bottom:12px">
+        <div class="live-badge"><div class="live-dot"></div> EN VIVO</div>
+        <span style="color:var(--text-muted);font-size:12px">Actualizado hoy</span>
+      </div>
+      <h1 class="trending-title">Top <span>Tendencias</span></h1>
+      <p class="trending-sub">Los videojuegos más populares en este momento — mundialmente y en 🇸🇻 El Salvador</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom:80px">
+
+    <!-- ===== STATS (los números se calculan en el script, ya no están escritos a mano) ===== -->
+    <div class="stats-banner">
+      <div class="stat-card">
+        <div class="stat-card-icon">🌍</div>
+        <div class="stat-card-value" id="statTotal" style="color:var(--accent)">0</div>
+        <div class="stat-card-label">Juegos en catálogo</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">👥</div>
+        <div class="stat-card-value" id="statPlayers" style="color:var(--green)">0</div>
+        <div class="stat-card-label">Jugadores activos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">🎁</div>
+        <div class="stat-card-value" id="statFree" style="color:var(--gold)">0</div>
+        <div class="stat-card-label">Juegos gratuitos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">🔥</div>
+        <div class="stat-card-value" id="statTrending" style="color:var(--accent-2)">0</div>
+        <div class="stat-card-label">En tendencia</div>
+      </div>
+    </div>
+
+    <!-- ===== TABS ===== -->
+    <div class="trend-tabs">
+      <button class="trend-tab active" data-tab="world">🌍 Top Mundial</button>
+      <button class="trend-tab" data-tab="sv">🇸🇻 Top El Salvador</button>
+      <button class="trend-tab" data-tab="free">🎁 Gratis más jugados</button>
+      <button class="trend-tab" data-tab="new">✨ Más Recientes</button>
+    </div>
+
+    <div id="tab-world">
+      <div class="big-rank-list" id="worldList"></div>
+    </div>
+    <div id="tab-sv" style="display:none">
+      <div class="big-rank-list" id="svList"></div>
+    </div>
+    <div id="tab-free" style="display:none">
+      <div class="big-rank-list" id="freeList"></div>
+    </div>
+    <div id="tab-new" style="display:none">
+      <div class="big-rank-list" id="newList"></div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img class="logo-icon" src="img/logo/icono-nexus.svg" alt="Logo Nexus Games">
+          <span class="logo-text">Nexus</span>
+        </a>
+        <p class="footer-desc">Tu catálogo definitivo de videojuegos populares.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="categorias.html">Categorías</a></li>
+          <li><a href="tendencias.html">Tendencias</a></li>
+          <li><a href="categorias.html?cat=favorites">Favoritos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categorías</h4>
+        <ul>
+          <li><a href="categorias.html?cat=shooter">Shooter</a></li>
+          <li><a href="categorias.html?cat=open-world">Mundo Abierto</a></li>
+          <li><a href="categorias.html?cat=strategy">Estrategia</a></li>
+          <li><a href="categorias.html?cat=casual">Casual</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Plataformas</h4>
+        <ul>
+          <li><a href="categorias.html?platform=pc">PC</a></li>
+          <li><a href="categorias.html?platform=mobile">Móvil</a></li>
+          <li><a href="categorias.html?platform=console">Consola</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 <span>NEXUS GAMES</span> — Hecho con ❤️ para la comunidad gamer de 🇸🇻</p>
+      <div class="footer-socials">
+        <button class="social-btn">𝕏</button>
+        <button class="social-btn">💬</button>
+        <button class="social-btn">▶</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ---------- 1. Estadísticas calculadas con los datos reales ----------
+  const totalPlayers = GAMES_DATA.reduce((sum, g) => sum + parseFloat(g.players), 0);
+  document.getElementById('statTotal').textContent    = GAMES_DATA.length;
+  document.getElementById('statPlayers').textContent  = totalPlayers.toFixed(1) + 'M+';
+  document.getElementById('statFree').textContent     = GAMES_DATA.filter(isFree).length;
+  document.getElementById('statTrending').textContent = GAMES_DATA.filter(g => g.trending).length;
+
+  // ---------- 2. Fila de ranking ----------
+  // showYear = true muestra el año de lanzamiento (pestaña "Más Recientes")
+  function buildBigRankItem(g, rank, showYear) {
+    const badges = {
+      free:     { css: 'badge-free',     text: 'Gratis' },
+      trending: { css: 'badge-trending', text: '🔥 Trending' },
+      new:      { css: 'badge-new',      text: '✨ Nuevo' },
+      hot:      { css: 'badge-hot',      text: '🔥 Hot' }
+    };
+    const badge = badges[g.badge];
+    const badgeHtml = badge ? `<span class="badge ${badge.css}">${badge.text}</span>` : '';
+    const yearHtml  = showYear ? `<span class="tag">${g.year}</span>` : '';
+
+    return `
+      <a href="juego.html?id=${g.id}" class="big-rank-item" style="text-decoration:none;color:inherit">
+        <div class="big-rank-num">${rank}</div>
+        <img class="big-rank-img" src="${g.thumb}" alt="${g.title}" loading="lazy" onerror="this.src='https://picsum.photos/seed/${g.id}x/80/80'">
+        <div class="big-rank-info">
+          <div class="big-rank-name notranslate" translate="no">${g.title}</div>
+          <div class="big-rank-genre">${g.genre}</div>
+          <div class="big-rank-tags">${yearHtml}${badgeHtml}</div>
+        </div>
+        <div class="big-rank-stats">
+          <div class="big-rank-players">${g.players}</div>
+          <div class="big-rank-label">Jugadores activos</div>
+          ${g.trending ? '<div style="margin-top:6px;font-size:12px;color:var(--green)">↑ Trending</div>' : ''}
+        </div>
+      </a>`;
+  }
+
+  function fillList(elementId, games, showYear) {
+    document.getElementById(elementId).innerHTML =
+      games.map((g, i) => buildBigRankItem(g, i + 1, showYear)).join('');
+  }
+
+  // ---------- 3. Las cuatro listas ----------
+  const byPlayers = (a, b) => parseFloat(b.players) - parseFloat(a.players);
+
+  // Top mundial: más jugadores primero
+  fillList('worldList', [...GAMES_DATA].sort(byPlayers));
+
+  // Top El Salvador: usa la lista SV_GAMES de main.js
+  fillList('svList', SV_GAMES.map(getGameById).filter(Boolean));
+
+  // Gratis más jugados
+  fillList('freeList', GAMES_DATA.filter(isFree).sort(byPlayers));
+
+  // Más recientes: ahora sí ordenados por año de lanzamiento (antes eran los "trending")
+  fillList('newList', [...GAMES_DATA].sort((a, b) => b.year - a.year || byPlayers(a, b)), true);
+
+  // ---------- 4. Pestañas (se recuerdan con #sv, #free, etc. en la URL) ----------
+  const tabs = document.querySelectorAll('.trend-tab');
+  const tabIds = ['world', 'sv', 'free', 'new'];
+
+  function showTab(tabId) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === tabId));
+    tabIds.forEach(t => {
+      document.getElementById(`tab-${t}`).style.display = t === tabId ? 'block' : 'none';
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      showTab(tab.dataset.tab);
+      try { history.replaceState(null, '', '#' + tab.dataset.tab); } catch (e) { /* sin historial */ }
+    });
+  });
+
+  // Si la URL trae #sv (por ejemplo desde "Ver más" del inicio), abre esa pestaña
+  const fromHash = window.location.hash.replace('#', '');
+  if (tabIds.includes(fromHash)) showTab(fromHash);
+});
+</script>
+</body>
+</html>

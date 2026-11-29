@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS GAMES: catálogo de los videojuegos más populares del mundo y de El Salvador.">
+  <title>NEXUS GAMES — Catálogo de Videojuegos</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="img/logo/icono-nexus.svg">
+  <!-- El idioma (ES/EN) lo maneja main.js; ya no hace falta el script de Google aquí -->
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <img class="logo-icon" src="img/logo/icono-nexus.svg" alt="Logo Nexus Games">
+      <span class="logo-text">Nexus</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="active">Inicio</a>
+      <a href="categorias.html">Categorías</a>
+      <a href="tendencias.html">Tendencias</a>
+      <a href="categorias.html?cat=favorites">♥ Favoritos</a>
+    </nav>
+    <!-- Botón de idioma: main.js lo conecta -->
+    <button id="langToggle" class="btn-secondary" aria-label="Cambiar idioma">EN</button>
+    <div class="header-search">
+      <input type="text" placeholder="Buscar juego..." readonly>
+      <span class="search-icon">🔍</span>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== SEARCH OVERLAY ===== -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay-inner">
+    <div class="search-big">
+      <input type="text" id="searchBig" placeholder="Buscar videojuego, género...">
+      <button class="search-close" id="searchClose">✕ Cerrar</button>
+    </div>
+    <div id="searchResults" class="rank-list"></div>
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- ===== HERO SLIDER ===== -->
+  <section class="hero">
+    <!-- Slide 1 -->
+    <div class="hero-slide active">
+      <img class="hero-bg" src="./img/fornite/fortnite1.jpg" alt="Fortnite">
+      <div class="hero-overlay"></div>
+      <div class="hero-overlay-bottom"></div>
+      <div class="hero-content">
+        <div class="container">
+          <span class="hero-badge">🔥 Juego Destacado</span>
+          <h1 class="hero-title notranslate" translate="no">Fortnite</h1>
+          <p class="hero-desc">El battle royale más épico del planeta. Construye, dispara y sobrevive en partidas de 100 jugadores con un mapa siempre en evolución.</p>
+          <div class="hero-tags">
+            <span class="tag">Battle Royale</span>
+            <span class="tag">Free to Play</span>
+            <span class="tag">PC • Consola • Móvil</span>
+          </div>
+          <div class="hero-actions">
+            <a href="juego.html?id=1" class="btn-primary">▶ Ver más</a>
+            <!-- data-open-search: main.js abre el buscador -->
+            <button class="btn-secondary" data-open-search>🔍 Explorar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide">
+      <img class="hero-bg" src="./img/minecraft/minecraft1.jpg" alt="Minecraft">
+      <div class="hero-overlay"></div>
+      <div class="hero-overlay-bottom"></div>
+      <div class="hero-content">
+        <div class="container">
+          <span class="hero-badge">⭐ Mejor Valorado</span>
+          <h1 class="hero-title notranslate" translate="no">Minecraft</h1>
+          <p class="hero-desc">El juego sandbox que ha conquistado generaciones. Crea mundos infinitos, sobrevive en la oscuridad y comparte tus creaciones.</p>
+          <div class="hero-tags">
+            <span class="tag">Mundo Abierto</span>
+            <span class="tag">$26.99</span>
+            <span class="tag">PC • Consola • Móvil</span>
+          </div>
+          <div class="hero-actions">
+            <a href="juego.html?id=2" class="btn-primary">▶ Ver más</a>
+            <a href="categorias.html?cat=open-world" class="btn-secondary">Ver categoría</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero-slide">
+      <img class="hero-bg" src="./img/valorant/valorant1.jpg" alt="Valorant">
+      <div class="hero-overlay"></div>
+      <div class="hero-overlay-bottom"></div>
+      <div class="hero-content">
+        <div class="container">
+          <span class="hero-badge">🎯 Top Shooter</span>
+          <h1 class="hero-title notranslate" translate="no">Valorant</h1>
+          <p class="hero-desc">El tactical shooter más preciso. Elige tu agente, domina sus habilidades únicas y lidera tu equipo a la victoria.</p>
+          <div class="hero-tags">
+            <span class="tag">Shooter</span>
+            <span class="tag">Free to Play</span>
+            <span class="tag">PC</span>
+          </div>
+          <div class="hero-actions">
+            <a href="juego.html?id=11" class="btn-primary">▶ Ver más</a>
+            <a href="tendencias.html" class="btn-secondary">📈 Tendencias</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="hero-dots">
+      <button class="hero-dot active" aria-label="Ir al juego 1"></button>
+      <button class="hero-dot" aria-label="Ir al juego 2"></button>
+      <button class="hero-dot" aria-label="Ir al juego 3"></button>
+    </div>
+  </section>
+
+  <!-- ===== MÁS JUGADOS ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="accent-bar"></span>
+          <span>Más Jugados del Mundo</span>
+        </h2>
+        <a href="tendencias.html" class="see-all">Ver todos →</a>
+      </div>
+      <div class="games-grid" id="topGames"></div>
+    </div>
+  </section>
+
+  <!-- ===== POPULARES EN EL SALVADOR ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="sv-section">
+        <div class="sv-header">
+          <div class="sv-title-wrap">
+            <span class="sv-flag">🇸🇻</span>
+            <div>
+              <h2 class="sv-title">Populares en El Salvador</h2>
+              <p class="sv-subtitle">Los más jugados por la comunidad gamer salvadoreña</p>
+            </div>
+          </div>
+          <a href="tendencias.html#sv" class="see-all">Ver más →</a>
+        </div>
+        <div class="rank-list" id="svGames"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORÍAS ===== -->
+  <!-- data-cat: main.js calcula cuántos juegos hay en cada categoría -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="accent-bar"></span>
+          <span>Explorar por Categoría</span>
+        </h2>
+        <a href="categorias.html" class="see-all">Ver todas →</a>
+      </div>
+      <div class="categories-grid">
+        <a href="categorias.html?cat=shooter" class="category-card" data-cat="shooter">
+          <div class="cat-icon cat-icon-1">🔫</div>
+          <div class="cat-name">Shooter</div>
+          <div class="cat-count">6 juegos</div>
+        </a>
+        <a href="categorias.html?cat=zombies" class="category-card" data-cat="zombies">
+          <div class="cat-icon cat-icon-2">🧟</div>
+          <div class="cat-name">Zombies</div>
+          <div class="cat-count">1 juego</div>
+        </a>
+        <a href="categorias.html?cat=sports" class="category-card" data-cat="sports">
+          <div class="cat-icon cat-icon-3">⚽</div>
+          <div class="cat-name">Deportes</div>
+          <div class="cat-count">1 juego</div>
+        </a>
+        <a href="categorias.html?cat=open-world" class="category-card" data-cat="open-world">
+          <div class="cat-icon cat-icon-4">🌍</div>
+          <div class="cat-name">Mundo Abierto</div>
+          <div class="cat-count">3 juegos</div>
+        </a>
+        <a href="categorias.html?cat=strategy" class="category-card" data-cat="strategy">
+          <div class="cat-icon cat-icon-5">♟️</div>
+          <div class="cat-name">Estrategia</div>
+          <div class="cat-count">3 juegos</div>
+        </a>
+        <a href="categorias.html?cat=casual" class="category-card" data-cat="casual">
+          <div class="cat-icon cat-icon-6">🎲</div>
+          <div class="cat-name">Casual</div>
+          <div class="cat-count">2 juegos</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GRATUITOS DESTACADOS ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="accent-bar"></span>
+          Free to Play 🎁
+        </h2>
+        <a href="categorias.html?price=free" class="see-all">Ver todos →</a>
+      </div>
+      <div class="games-grid" id="freeGames"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img class="logo-icon" src="img/logo/icono-nexus.svg" alt="Logo Nexus Games">
+          <span class="logo-text">Nexus</span>
+        </a>
+        <p class="footer-desc">Tu catálogo definitivo de videojuegos populares. Descubre, explora y descarga los mejores juegos del mundo.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="categorias.html">Categorías</a></li>
+          <li><a href="tendencias.html">Tendencias</a></li>
+          <li><a href="categorias.html?cat=favorites">Favoritos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categorías</h4>
+        <ul>
+          <li><a href="categorias.html?cat=shooter">Shooter</a></li>
+          <li><a href="categorias.html?cat=open-world">Mundo Abierto</a></li>
+          <li><a href="categorias.html?cat=strategy">Estrategia</a></li>
+          <li><a href="categorias.html?cat=casual">Casual</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Plataformas</h4>
+        <ul>
+          <li><a href="categorias.html?platform=pc">PC</a></li>
+          <li><a href="categorias.html?platform=mobile">Móvil</a></li>
+          <li><a href="categorias.html?platform=console">Consola</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 <span>NEXUS GAMES</span> — Hecho con ❤️ para la comunidad gamer de 🇸🇻</p>
+      <div class="footer-socials">
+        <button class="social-btn" title="Twitter">𝕏</button>
+        <button class="social-btn" title="Discord">💬</button>
+        <button class="social-btn" title="YouTube">▶</button>
+        <button class="social-btn" title="TikTok">♪</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Todo el comportamiento común vive en main.js -->
+<script src="js/main.js"></script>
+</body>
+</html>

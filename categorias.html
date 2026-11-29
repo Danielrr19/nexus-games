@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explora el catálogo completo de videojuegos por categoría, plataforma y precio.">
+  <title>Categorías — NEXUS GAMES</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="img/logo/icono-nexus.svg">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <img class="logo-icon" src="img/logo/icono-nexus.svg" alt="Logo Nexus Games">
+      <span class="logo-text">Nexus</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Inicio</a>
+      <a href="categorias.html" class="active">Categorías</a>
+      <a href="tendencias.html">Tendencias</a>
+      <a href="categorias.html?cat=favorites">♥ Favoritos</a>
+    </nav>
+    <button id="langToggle" class="btn-secondary" aria-label="Cambiar idioma">EN</button>
+    <div class="header-search">
+      <input type="text" placeholder="Buscar juego..." readonly>
+      <span class="search-icon">🔍</span>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== SEARCH OVERLAY ===== -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay-inner">
+    <div class="search-big">
+      <input type="text" id="searchBig" placeholder="Buscar videojuego, género...">
+      <button class="search-close" id="searchClose">✕ Cerrar</button>
+    </div>
+    <div id="searchResults" class="rank-list"></div>
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- ===== PAGE HEADER ===== -->
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Inicio</a>
+        <span>›</span>
+        <span id="breadcrumbCat">Todas las Categorías</span>
+      </div>
+      <h1 id="pageTitle">Catálogo de Juegos</h1>
+      <p id="pageSubtitle">Explora nuestra colección completa de videojuegos</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom: 80px;">
+
+    <!-- ===== CATEGORY PILLS ===== -->
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px;">
+      <a href="categorias.html" class="filter-btn" id="cat-all">Todos</a>
+      <a href="categorias.html?cat=shooter" class="filter-btn" id="cat-shooter">🔫 Shooter</a>
+      <a href="categorias.html?cat=zombies" class="filter-btn" id="cat-zombies">🧟 Zombies</a>
+      <a href="categorias.html?cat=sports" class="filter-btn" id="cat-sports">⚽ Deportes</a>
+      <a href="categorias.html?cat=open-world" class="filter-btn" id="cat-open-world">🌍 Mundo Abierto</a>
+      <a href="categorias.html?cat=strategy" class="filter-btn" id="cat-strategy">♟️ Estrategia</a>
+      <a href="categorias.html?cat=casual" class="filter-btn" id="cat-casual">🎲 Casual</a>
+      <a href="categorias.html?cat=favorites" class="filter-btn" id="cat-favorites">♥ Mis favoritos</a>
+    </div>
+
+    <!-- ===== FILTERS BAR ===== -->
+    <div class="filters-bar">
+      <div class="filter-group">
+        <span class="filter-label">Plataforma:</span>
+        <button class="filter-btn active" data-filter="platform" data-value="all">Todas</button>
+        <button class="filter-btn" data-filter="platform" data-value="pc">🖥 PC</button>
+        <button class="filter-btn" data-filter="platform" data-value="mobile">📱 Móvil</button>
+        <button class="filter-btn" data-filter="platform" data-value="console">🎮 Consola</button>
+      </div>
+      <div class="filter-divider"></div>
+      <div class="filter-group">
+        <span class="filter-label">Precio:</span>
+        <button class="filter-btn active" data-filter="price" data-value="all">Todos</button>
+        <button class="filter-btn" data-filter="price" data-value="free">Gratis</button>
+        <button class="filter-btn" data-filter="price" data-value="paid">De Pago</button>
+      </div>
+      <div class="filter-divider"></div>
+      <select class="sort-select" id="sortSelect">
+        <option value="players">Más Jugados</option>
+        <option value="rating">Mejor Valorados</option>
+        <option value="az">A — Z</option>
+      </select>
+    </div>
+
+    <!-- ===== RESULTS COUNT ===== -->
+    <div style="margin-bottom:20px; color:var(--text-muted); font-size:13px;">
+      Mostrando <span id="resultsCount" style="color:var(--accent);font-weight:600">0</span> juegos
+    </div>
+
+    <!-- ===== GRID ===== -->
+    <div class="games-grid" id="gamesGrid"></div>
+
+    <!-- Estado vacío (el texto cambia si estás en favoritos) -->
+    <div id="emptyState" style="display:none; text-align:center; padding:80px 0;">
+      <div style="font-size:48px; margin-bottom:16px;">🎮</div>
+      <h3 id="emptyTitle" style="font-family:'Rajdhani',sans-serif; font-size:24px; margin-bottom:8px;">No hay juegos aquí</h3>
+      <p id="emptyText" style="color:var(--text-muted);">Prueba con otros filtros o categoría</p>
+    </div>
+
+  </div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img class="logo-icon" src="img/logo/icono-nexus.svg" alt="Logo Nexus Games">
+          <span class="logo-text">Nexus</span>
+        </a>
+        <p class="footer-desc">Tu catálogo definitivo de videojuegos populares.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="categorias.html">Categorías</a></li>
+          <li><a href="tendencias.html">Tendencias</a></li>
+          <li><a href="categorias.html?cat=favorites">Favoritos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categorías</h4>
+        <ul>
+          <li><a href="categorias.html?cat=shooter">Shooter</a></li>
+          <li><a href="categorias.html?cat=open-world">Mundo Abierto</a></li>
+          <li><a href="categorias.html?cat=strategy">Estrategia</a></li>
+          <li><a href="categorias.html?cat=casual">Casual</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Plataformas</h4>
+        <ul>
+          <li><a href="categorias.html?platform=pc">PC</a></li>
+          <li><a href="categorias.html?platform=mobile">Móvil</a></li>
+          <li><a href="categorias.html?platform=console">Consola</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 <span>NEXUS GAMES</span> — Hecho con ❤️ para la comunidad gamer de 🇸🇻</p>
+      <div class="footer-socials">
+        <button class="social-btn">𝕏</button>
+        <button class="social-btn">💬</button>
+        <button class="social-btn">▶</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ---------- 1. Leer el estado desde la URL ----------
+  // Así los filtros se conservan al recargar o cambiar de idioma
+  const params = new URLSearchParams(window.location.search);
+  let currentCat   = params.get('cat')      || 'all';
+  let currentPlat  = params.get('platform') || 'all';
+  let currentPrice = params.get('price')    || 'all';
+  let currentSort  = params.get('sort')     || 'players';
+
+  // Si alguien escribe un valor inválido en la URL, se usa el valor por defecto
+  if (!['all','pc','mobile','console'].includes(currentPlat)) currentPlat = 'all';
+  if (!['all','free','paid'].includes(currentPrice)) currentPrice = 'all';
+  if (!['players','rating','az'].includes(currentSort)) currentSort = 'players';
+
+  const catLabels = {
+    'all': 'Todas las Categorías',
+    'shooter': '🔫 Shooter',
+    'zombies': '🧟 Zombies',
+    'sports': '⚽ Deportes',
+    'open-world': '🌍 Mundo Abierto',
+    'strategy': '♟️ Estrategia',
+    'casual': '🎲 Casual',
+    'favorites': '♥ Mis favoritos'
+  };
+  if (!catLabels[currentCat]) currentCat = 'all';
+
+  // ---------- 2. Textos de la página ----------
+  function updatePageTitle() {
+    const label = catLabels[currentCat];
+    const title = document.getElementById('pageTitle');
+    const subtitle = document.getElementById('pageSubtitle');
+
+    if (currentCat === 'all') {
+      title.textContent = 'Catálogo de Juegos';
+      subtitle.textContent = 'Explora nuestra colección completa de videojuegos';
+    } else if (currentCat === 'favorites') {
+      title.textContent = 'Mis Favoritos';
+      subtitle.textContent = 'Los juegos que guardaste con el corazón';
+    } else {
+      title.textContent = label + ' Games';
+      subtitle.textContent = `Todos los juegos de la categoría ${label}`;
+    }
+    document.getElementById('breadcrumbCat').textContent = label;
+
+    // Marca la categoría activa
+    const pill = document.getElementById('cat-' + currentCat);
+    if (pill) pill.classList.add('active');
+  }
+
+  // ---------- 3. Filtrar y ordenar ----------
+  function getFilteredGames() {
+    let games = [...GAMES_DATA];
+
+    if (currentCat === 'favorites')    games = games.filter(g => isFav(g.id));
+    else if (currentCat !== 'all')     games = games.filter(g => g.category === currentCat);
+
+    if (currentPlat !== 'all')         games = games.filter(g => g.platforms.includes(currentPlat));
+    if (currentPrice === 'free')       games = games.filter(isFree);
+    if (currentPrice === 'paid')       games = games.filter(g => !isFree(g));
+
+    games.sort((a, b) => {
+      if (currentSort === 'rating') return b.rating - a.rating;
+      if (currentSort === 'az')     return a.title.localeCompare(b.title);
+      return parseFloat(b.players) - parseFloat(a.players);
+    });
+    return games;
+  }
+
+  // ---------- 4. Dibujar ----------
+  function render() {
+    const games = getFilteredGames();
+    const grid  = document.getElementById('gamesGrid');
+    const empty = document.getElementById('emptyState');
+    document.getElementById('resultsCount').textContent = games.length;
+
+    if (games.length === 0) {
+      grid.innerHTML = '';
+      empty.style.display = 'block';
+      // Mensaje distinto si no hay favoritos todavía
+      const noFavs = currentCat === 'favorites' && getFavs().length === 0;
+      document.getElementById('emptyTitle').textContent = noFavs ? 'Aún no tienes favoritos' : 'No hay juegos aquí';
+      document.getElementById('emptyText').textContent  = noFavs
+        ? 'Toca el corazón ♡ en cualquier juego para guardarlo aquí'
+        : 'Prueba con otros filtros o categoría';
+    } else {
+      empty.style.display = 'none';
+      grid.innerHTML = games.map(buildCard).join('');
+    }
+  }
+
+  // Guarda los filtros en la URL sin recargar la página
+  function syncUrl() {
+    const p = new URLSearchParams();
+    if (currentCat   !== 'all')     p.set('cat', currentCat);
+    if (currentPlat  !== 'all')     p.set('platform', currentPlat);
+    if (currentPrice !== 'all')     p.set('price', currentPrice);
+    if (currentSort  !== 'players') p.set('sort', currentSort);
+    const qs = p.toString();
+    try {
+      history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+    } catch (e) { /* algunos navegadores bloquean esto al abrir el archivo directo */ }
+  }
+
+  // ---------- 5. Botones de plataforma y precio ----------
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.closest('.filter-group').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (btn.dataset.filter === 'platform') currentPlat  = btn.dataset.value;
+      if (btn.dataset.filter === 'price')    currentPrice = btn.dataset.value;
+      syncUrl();
+      render();
+    });
+  });
+
+  // Marca como activos los botones que vienen en la URL (antes el precio no se marcaba)
+  ['platform', 'price'].forEach(type => {
+    const value = type === 'platform' ? currentPlat : currentPrice;
+    if (value === 'all') return;
+    const group = document.querySelector(`[data-filter="${type}"]`).closest('.filter-group');
+    group.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    const target = group.querySelector(`[data-value="${value}"]`);
+    if (target) target.classList.add('active');
+  });
+
+  // ---------- 6. Orden ----------
+  const sortSelect = document.getElementById('sortSelect');
+  sortSelect.value = currentSort;
+  sortSelect.addEventListener('change', (e) => {
+    currentSort = e.target.value;
+    syncUrl();
+    render();
+  });
+
+  // ---------- 7. Si quitas un favorito estando en "Mis favoritos", la tarjeta desaparece ----------
+  document.addEventListener('favs:changed', () => {
+    if (currentCat === 'favorites') render();
+  });
+
+  updatePageTitle();
+  render();
+});
+</script>
+</body>
+</html>

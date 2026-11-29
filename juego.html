@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del Juego — NEXUS GAMES</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="img/logo/icono-nexus.svg">
+  <style>
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .screenshot {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      transition: var(--transition);
+    }
+    .screenshot:hover { transform: scale(1.02); border-color: var(--accent); }
+    .screenshot img { width: 100%; height: 100%; object-fit: cover; }
+    .game-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .game-logo-badge { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 16px; background: rgba(255,255,255,.06); max-width: 100%; }
+    .game-logo-badge img { height: 42px; width: auto; display: block; object-fit: contain; }
+    .game-logo-name { font-size: 1rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+    .similar-section { margin-top: 60px; }
+    .info-table { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 28px; }
+    .info-row { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    .info-row:nth-child(odd) { border-right: 1px solid var(--border); }
+    .info-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .info-value { font-size: 14px; font-weight: 500; }
+
+    /* Visor de capturas (se abre al tocar una imagen) */
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; z-index: 9999; cursor: zoom-out; padding: 24px; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 12px; }
+
+    @media (max-width: 600px) {
+      .screenshots-grid { grid-template-columns: 1fr; }
+      .info-table { grid-template-columns: 1fr; }
+      .info-row:nth-child(odd) { border-right: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <img class="logo-icon" src="img/logo/icono-nexus.svg" alt="Logo Nexus Games">
+      <span class="logo-text">Nexus</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Inicio</a>
+      <a href="categorias.html">Categorías</a>
+      <a href="tendencias.html">Tendencias</a>
+      <a href="categorias.html?cat=favorites">♥ Favoritos</a>
+    </nav>
+    <button id="langToggle" class="btn-secondary" aria-label="Cambiar idioma">EN</button>
+    <div class="header-search">
+      <input type="text" placeholder="Buscar juego..." readonly>
+      <span class="search-icon">🔍</span>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== SEARCH OVERLAY ===== -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay-inner">
+    <div class="search-big">
+      <input type="text" id="searchBig" placeholder="Buscar videojuego, género...">
+      <button class="search-close" id="searchClose">✕ Cerrar</button>
+    </div>
+    <div id="searchResults" class="rank-list"></div>
+  </div>
+</div>
+
+<main class="main" id="mainContent">
+  <!-- El contenido lo dibuja el script de abajo -->
+</main>
+
+<!-- Visor de capturas -->
+<div class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt="Captura ampliada"></div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img class="logo-icon" src="img/logo/icono-nexus.svg" alt="Logo Nexus Games">
+          <span class="logo-text">Nexus</span>
+        </a>
+        <p class="footer-desc">Tu catálogo definitivo de videojuegos populares.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="categorias.html">Categorías</a></li>
+          <li><a href="tendencias.html">Tendencias</a></li>
+          <li><a href="categorias.html?cat=favorites">Favoritos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categorías</h4>
+        <ul>
+          <li><a href="categorias.html?cat=shooter">Shooter</a></li>
+          <li><a href="categorias.html?cat=open-world">Mundo Abierto</a></li>
+          <li><a href="categorias.html?cat=strategy">Estrategia</a></li>
+          <li><a href="categorias.html?cat=casual">Casual</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Plataformas</h4>
+        <ul>
+          <li><a href="categorias.html?platform=pc">PC</a></li>
+          <li><a href="categorias.html?platform=mobile">Móvil</a></li>
+          <li><a href="categorias.html?platform=console">Consola</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 <span>NEXUS GAMES</span> — Hecho con ❤️ para la comunidad gamer de 🇸🇻</p>
+      <div class="footer-socials">
+        <button class="social-btn">𝕏</button>
+        <button class="social-btn">💬</button>
+        <button class="social-btn">▶</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const main   = document.getElementById('mainContent');
+  const params = new URLSearchParams(window.location.search);
+  const id     = parseInt(params.get('id')) || 1;
+  const game   = getGameById(id);
+
+  // ---------- Juego no encontrado ----------
+  if (!game) {
+    main.innerHTML = `
+      <div style="text-align:center;padding:120px 24px">
+        <div style="font-size:64px;margin-bottom:16px">🎮</div>
+        <h2 style="font-family:'Rajdhani',sans-serif;font-size:32px;margin-bottom:8px">Juego no encontrado</h2>
+        <p style="color:var(--text-muted);margin-bottom:24px">El juego que buscas no existe.</p>
+        <a href="index.html" class="btn-primary">← Volver al inicio</a>
+      </div>`;
+    return;
+  }
+
+  document.title = `${game.title} — NEXUS GAMES`;
+
+  // ---------- Botones de descarga (ahora buscan el juego en cada tienda) ----------
+  const q = encodeURIComponent(game.title);
+  const dlButtons = [];
+  if (game.platforms.includes('pc')) {
+    dlButtons.push(`<a href="https://store.steampowered.com/search/?term=${q}" target="_blank" rel="noopener" class="btn-download btn-steam">🎮 Steam</a>`);
+    dlButtons.push(`<a href="https://store.epicgames.com/browse?q=${q}" target="_blank" rel="noopener" class="btn-download btn-epic">⚡ Epic Games</a>`);
+  }
+  if (game.platforms.includes('mobile')) {
+    dlButtons.push(`<a href="https://play.google.com/store/search?q=${q}&c=apps" target="_blank" rel="noopener" class="btn-download btn-play">▶ Play Store</a>`);
+  }
+  if (game.platforms.includes('console')) {
+    dlButtons.push(`<a href="https://store.playstation.com/es-sv/search/${q}" target="_blank" rel="noopener" class="btn-download btn-ps">🎮 PS Store</a>`);
+  }
+
+  // ---------- Juegos similares (misma categoría; si faltan, se completan con los mejor valorados) ----------
+  let similar = GAMES_DATA.filter(g => g.category === game.category && g.id !== game.id).slice(0, 4);
+  if (similar.length < 4) {
+    const extra = GAMES_DATA
+      .filter(g => g.id !== game.id && !similar.includes(g))
+      .sort((a, b) => b.rating - a.rating)
+      .slice(0, 4 - similar.length);
+    similar = similar.concat(extra);
+  }
+
+  // ---------- Logo ----------
+  const logoLabelHtml = game.logo ? `
+    <div class="game-title-row">
+      <div class="game-logo-badge">
+        <img src="${game.logo}" alt="${game.title} logo" onerror="this.style.display='none'">
+        <span class="game-logo-name notranslate" translate="no">${game.title}</span>
+      </div>
+    </div>` : '';
+
+  // ---------- Capturas e imagen principal ----------
+  const screenshots = game.screenshots && game.screenshots.length > 0
+    ? game.screenshots
+    : [1, 2, 3].map(n => `https://picsum.photos/seed/${game.id}ss${n}/600/340`);
+
+  // Imagen ancha de fondo: una captura (antes se estiraba el logo)
+  const heroImage = screenshots[1] || screenshots[0];
+
+  const platformNames = [
+    game.platforms.includes('pc')      ? 'PC' : '',
+    game.platforms.includes('mobile')  ? 'Móvil' : '',
+    game.platforms.includes('console') ? 'Consola' : ''
+  ].filter(Boolean).join(', ');
+
+  // ---------- Dibujar la página ----------
+  main.innerHTML = `
+    <div class="game-detail-hero">
+      <img src="${heroImage}" alt="${game.title}" onerror="this.src='https://picsum.photos/seed/${game.id}hero/1600/600'">
+      <div class="game-detail-hero-overlay"></div>
+    </div>
+    <div class="game-detail-content">
+      <div class="container">
+        <div class="breadcrumb" style="margin-bottom:24px">
+          <a href="index.html">Inicio</a>
+          <span>›</span>
+          <a href="categorias.html?cat=${game.category}">Categorías</a>
+          <span>›</span>
+          <span class="notranslate" translate="no">${game.title}</span>
+        </div>
+        <div class="game-detail-grid">
+          <div>
+            <div class="game-cover">
+              <img src="${game.thumb}" alt="${game.title}" onerror="this.src='https://picsum.photos/seed/${game.id}x/300/400'">
+            </div>
+          </div>
+          <div class="game-info-col">
+            <div class="game-genre-tag">📂 ${game.genre}</div>
+            ${logoLabelHtml}
+            <h1 class="game-title notranslate" translate="no">${game.title}</h1>
+            <div class="game-stats">
+              <div class="game-stat">
+                <span class="stat-label">Rating</span>
+                <span class="stat-value gold">★ ${game.rating}</span>
+              </div>
+              <div class="game-stat">
+                <span class="stat-label">Jugadores</span>
+                <span class="stat-value">${game.players}</span>
+              </div>
+              <div class="game-stat">
+                <span class="stat-label">Precio</span>
+                <span class="stat-value ${isFree(game) ? 'green' : ''}">${game.price}</span>
+              </div>
+            </div>
+            <p class="game-desc">${game.description}</p>
+            <div class="info-table">
+              <div class="info-row">
+                <span class="info-label">Género</span>
+                <span class="info-value">${game.genre}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Categoría</span>
+                <span class="info-value" style="text-transform:capitalize">${game.category.replace('-', ' ')}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Jugadores activos</span>
+                <span class="info-value">${game.players}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Precio</span>
+                <span class="info-value">${game.price}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Lanzamiento</span>
+                <span class="info-value">${game.year}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Plataformas</span>
+                <span class="info-value">${platformNames}</span>
+              </div>
+            </div>
+            <div class="platforms-section">
+              <div class="platforms-label">Plataformas disponibles</div>
+              <div class="platforms-list">
+                ${game.platforms.includes('pc')      ? '<div class="platform-pill">🖥 PC</div>' : ''}
+                ${game.platforms.includes('mobile')  ? '<div class="platform-pill">📱 Android / iOS</div>' : ''}
+                ${game.platforms.includes('console') ? '<div class="platform-pill">🎮 Consola</div>' : ''}
+              </div>
+            </div>
+            <div class="download-section">
+              <div class="download-label">Dónde descargar</div>
+              <div class="download-buttons">${dlButtons.join('')}</div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:8px">
+              <button class="btn-secondary card-fav-big" id="favBtn"></button>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:60px">
+          <h2 class="section-title" style="margin-bottom:20px">
+            <span class="accent-bar"></span> Capturas del Juego
+          </h2>
+          <div class="screenshots-grid">
+            ${screenshots.map(s => `<div class="screenshot"><img src="${s}" alt="Captura de ${game.title}" loading="lazy" onerror="this.src='https://picsum.photos/seed/screenshot/600/340'"></div>`).join('')}
+          </div>
+        </div>
+        ${similar.length ? `
+        <div class="similar-section">
+          <div class="section-header">
+            <h2 class="section-title"><span class="accent-bar"></span> Juegos Similares</h2>
+            <a href="categorias.html?cat=${game.category}" class="see-all">Ver más →</a>
+          </div>
+          <div class="games-grid">${similar.map(buildCard).join('')}</div>
+        </div>` : ''}
+      </div>
+    </div>
+  `;
+
+  // ---------- Botón de favorito (se guarda en el navegador) ----------
+  const favBtn = document.getElementById('favBtn');
+  function paintFavBtn() {
+    const fav = isFav(game.id);
+    favBtn.textContent = fav ? '♥ En favoritos' : '♡ Agregar favorito';
+    favBtn.style.borderColor = fav ? 'var(--red)' : '';
+    favBtn.style.color       = fav ? 'var(--red)' : '';
+  }
+  favBtn.addEventListener('click', () => {
+    toggleFav(game.id);
+    paintFavBtn();
+  });
+  paintFavBtn();
+
+  // ---------- Visor de capturas ----------
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = lightbox.querySelector('img');
+
+  document.querySelectorAll('.screenshot').forEach(box => {
+    box.addEventListener('click', () => {
+      lightboxImg.src = box.querySelector('img').src;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+  }
+  lightbox.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+});
+</script>
+</body>
+</html>
