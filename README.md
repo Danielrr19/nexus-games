@@ -50,7 +50,7 @@ Si deseas clonar y probar este proyecto en tu computadora:
 
 1. **Clona el repositorio:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/Danielrr19/nexus-games.git
    ```
 2. **Ingresa a la carpeta del proyecto:**
    ```bash
